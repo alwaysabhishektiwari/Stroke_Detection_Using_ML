@@ -1,4 +1,4 @@
-Heart Disease Prediction System
+🫀 Heart Disease Prediction System
 A machine learning web application that estimates the likelihood of
 heart disease from selected clinical measurements. The application is
 built with Python, Streamlit, Pandas, and a pre-trained
