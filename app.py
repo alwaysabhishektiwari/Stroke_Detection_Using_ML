@@ -84,86 +84,144 @@ st.markdown(
     .footer { color: #8491a0; font-size: .78rem; text-align: center;
         padding: 22px 0 8px 0; }
 
-    /* ---------- Form readability / contrast fix ---------- */
+    /* ---------- Strong Streamlit form contrast fix ---------- */
 
-    /* Keep all labels in the main page dark and readable */
-    section.main [data-testid="stWidgetLabel"],
-    section.main [data-testid="stWidgetLabel"] p,
-    section.main .stNumberInput label,
-    section.main .stNumberInput label p,
-    section.main .stSelectbox label,
-    section.main .stSelectbox label p,
-    section.main .stSlider label,
-    section.main .stTextInput label,
-    section.main .stTextInput label p {
-        color: #20364d !important;
+    /* Streamlit labels can be nested several levels deep.
+       Avoid relying on section.main because its DOM wrapper can vary by version. */
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] *,
+    [data-testid="stNumberInput"] label,
+    [data-testid="stNumberInput"] label *,
+    [data-testid="stSelectbox"] label,
+    [data-testid="stSelectbox"] label *,
+    [data-testid="stTextInput"] label,
+    [data-testid="stTextInput"] label *,
+    [data-testid="stSlider"] label,
+    [data-testid="stSlider"] label * {
+        color: #172b40 !important;
+        -webkit-text-fill-color: #172b40 !important;
         opacity: 1 !important;
         font-weight: 700 !important;
     }
 
-    /* Number input: white field + dark text */
-    section.main [data-testid="stNumberInput"] input {
+    /* Explicitly style the Age / numeric input text and field surface */
+    [data-testid="stNumberInput"] input,
+    [data-testid="stTextInput"] input {
         background: #ffffff !important;
         color: #172b40 !important;
         -webkit-text-fill-color: #172b40 !important;
-        border: 1px solid #cbd6e2 !important;
+        caret-color: #172b40 !important;
+        border: 1px solid #b9c8d6 !important;
         border-radius: 10px !important;
-        min-height: 46px !important;
         font-size: 1rem !important;
         font-weight: 600 !important;
         opacity: 1 !important;
     }
 
-    /* Number input +/- controls */
-    section.main [data-testid="stNumberInput"] button {
+    /* Numeric stepper controls */
+    [data-testid="stNumberInput"] button {
         background: #edf3f8 !important;
-        color: #20364d !important;
-        border: 1px solid #d5dfe8 !important;
+        color: #172b40 !important;
+        border-color: #cbd6e2 !important;
+        opacity: 1 !important;
     }
-    section.main [data-testid="stNumberInput"] button svg {
-        fill: #20364d !important;
-        color: #20364d !important;
+    [data-testid="stNumberInput"] button svg {
+        fill: #172b40 !important;
+        color: #172b40 !important;
     }
 
-    /* Select boxes: white background and readable selected value */
-    section.main [data-testid="stSelectbox"] [data-baseweb="select"] > div {
-        background: #ffffff !important;
-        border-color: #cbd6e2 !important;
-        color: #172b40 !important;
-        min-height: 46px !important;
+    /* Selectbox closed state */
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+        background-color: #ffffff !important;
+        border: 1px solid #b9c8d6 !important;
         border-radius: 10px !important;
+        opacity: 1 !important;
     }
-    section.main [data-testid="stSelectbox"] [data-baseweb="select"] *,
-    section.main [data-testid="stSelectbox"] [data-baseweb="select"] input {
+    [data-testid="stSelectbox"] [data-baseweb="select"] *,
+    [data-testid="stSelectbox"] [data-baseweb="select"] input {
         color: #172b40 !important;
         -webkit-text-fill-color: #172b40 !important;
         opacity: 1 !important;
     }
 
-    /* Dropdown options */
-    [data-baseweb="popover"] [role="option"] {
+    /* Dropdown menu */
+    [data-baseweb="popover"],
+    [data-baseweb="popover"] *,
+    [role="listbox"],
+    [role="option"] {
         color: #172b40 !important;
+    }
+    [role="option"] {
         background: #ffffff !important;
     }
 
-    /* Help icons and field descriptions */
-    section.main [data-testid="stTooltipIcon"],
-    section.main [data-testid="stWidgetLabel"] small {
+    /* Form help text and captions */
+    [data-testid="stTooltipIcon"],
+    [data-testid="stWidgetLabel"] small {
         color: #52677e !important;
+        -webkit-text-fill-color: #52677e !important;
+        opacity: 1 !important;
     }
 
-    /* Keep sidebar labels readable on its dark background */
+    /* Keep sidebar labels light against the dark sidebar */
     [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
-    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] label * {
         color: #eef7fb !important;
+        -webkit-text-fill-color: #eef7fb !important;
     }
 
-    /* Strong visible keyboard focus */
-    section.main input:focus,
-    section.main [data-baseweb="select"] > div:focus-within {
+    /* Keyboard focus */
+    [data-testid="stNumberInput"] input:focus,
+    [data-testid="stTextInput"] input:focus,
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {
         border-color: #16877f !important;
-        box-shadow: 0 0 0 2px rgba(22,135,127,.16) !important;
+        box-shadow: 0 0 0 2px rgba(22,135,127,.18) !important;
     }
+
+
+    /* FINAL LABEL VISIBILITY OVERRIDE — all patient form labels */
+    .stApp [data-testid="stMain"] [data-testid="stWidgetLabel"],
+    .stApp [data-testid="stMain"] [data-testid="stWidgetLabel"] p,
+    .stApp [data-testid="stMain"] [data-testid="stWidgetLabel"] span,
+    .stApp [data-testid="stMain"] .stNumberInput label,
+    .stApp [data-testid="stMain"] .stNumberInput label p,
+    .stApp [data-testid="stMain"] .stSelectbox label,
+    .stApp [data-testid="stMain"] .stSelectbox label p,
+    .stApp [data-testid="stMain"] label[data-testid],
+    .stApp [data-testid="stMain"] label p {
+        color: #14243a !important;
+        -webkit-text-fill-color: #14243a !important;
+        opacity: 1 !important;
+        font-weight: 700 !important;
+        visibility: visible !important;
+    }
+
+    /* Also cover Streamlit's BaseWeb label wrappers */
+    .stApp [data-testid="stMain"] [class*="Label"],
+    .stApp [data-testid="stMain"] [class*="label"] {
+        color: #14243a !important;
+        -webkit-text-fill-color: #14243a !important;
+        opacity: 1 !important;
+    }
+
+    /* Keep labels comfortably readable on the light content background */
+    .stApp [data-testid="stMain"] [data-testid="stWidgetLabel"] p {
+        font-size: 0.96rem !important;
+        line-height: 1.45 !important;
+        letter-spacing: 0.01em !important;
+    }
+
+    /* Explicitly preserve light sidebar labels */
+    .stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+    .stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+    .stApp [data-testid="stSidebar"] label,
+    .stApp [data-testid="stSidebar"] label * {
+        color: #eef7fb !important;
+        -webkit-text-fill-color: #eef7fb !important;
+    }
+
     </style>
     """,
     unsafe_allow_html=True,
