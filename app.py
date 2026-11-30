@@ -83,6 +83,87 @@ st.markdown(
     div.stButton > button[kind="primary"]:hover { background: #116c69; color: white; }
     .footer { color: #8491a0; font-size: .78rem; text-align: center;
         padding: 22px 0 8px 0; }
+
+    /* ---------- Form readability / contrast fix ---------- */
+
+    /* Keep all labels in the main page dark and readable */
+    section.main [data-testid="stWidgetLabel"],
+    section.main [data-testid="stWidgetLabel"] p,
+    section.main .stNumberInput label,
+    section.main .stNumberInput label p,
+    section.main .stSelectbox label,
+    section.main .stSelectbox label p,
+    section.main .stSlider label,
+    section.main .stTextInput label,
+    section.main .stTextInput label p {
+        color: #20364d !important;
+        opacity: 1 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Number input: white field + dark text */
+    section.main [data-testid="stNumberInput"] input {
+        background: #ffffff !important;
+        color: #172b40 !important;
+        -webkit-text-fill-color: #172b40 !important;
+        border: 1px solid #cbd6e2 !important;
+        border-radius: 10px !important;
+        min-height: 46px !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        opacity: 1 !important;
+    }
+
+    /* Number input +/- controls */
+    section.main [data-testid="stNumberInput"] button {
+        background: #edf3f8 !important;
+        color: #20364d !important;
+        border: 1px solid #d5dfe8 !important;
+    }
+    section.main [data-testid="stNumberInput"] button svg {
+        fill: #20364d !important;
+        color: #20364d !important;
+    }
+
+    /* Select boxes: white background and readable selected value */
+    section.main [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+        background: #ffffff !important;
+        border-color: #cbd6e2 !important;
+        color: #172b40 !important;
+        min-height: 46px !important;
+        border-radius: 10px !important;
+    }
+    section.main [data-testid="stSelectbox"] [data-baseweb="select"] *,
+    section.main [data-testid="stSelectbox"] [data-baseweb="select"] input {
+        color: #172b40 !important;
+        -webkit-text-fill-color: #172b40 !important;
+        opacity: 1 !important;
+    }
+
+    /* Dropdown options */
+    [data-baseweb="popover"] [role="option"] {
+        color: #172b40 !important;
+        background: #ffffff !important;
+    }
+
+    /* Help icons and field descriptions */
+    section.main [data-testid="stTooltipIcon"],
+    section.main [data-testid="stWidgetLabel"] small {
+        color: #52677e !important;
+    }
+
+    /* Keep sidebar labels readable on its dark background */
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+        color: #eef7fb !important;
+    }
+
+    /* Strong visible keyboard focus */
+    section.main input:focus,
+    section.main [data-baseweb="select"] > div:focus-within {
+        border-color: #16877f !important;
+        box-shadow: 0 0 0 2px rgba(22,135,127,.16) !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
